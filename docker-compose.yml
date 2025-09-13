@@ -1,0 +1,17 @@
+services:
+  local-postgres-service:
+    container_name: local-postgresql
+    image: postgres:latest #17.5 at this moment
+    environment:
+      POSTGRES_USER: ken
+      POSTGRES_PASSWORD: abcd1234
+      POSTGRES_DB: ebdb
+    restart: always
+    ports:
+      - "5432:5432"
+    volumes:
+      - local-postgres-volume:/var/lib/postgresql/data
+      - ./sql/uuid_setup.sql:/docker-entrypoint-initdb.d/uuid_setup.sql
+
+volumes:
+  local-postgres-volume:
